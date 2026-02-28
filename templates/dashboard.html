@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Career Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin: 0;
+  padding: 0;
+}
+body{
+  font-family:'Poppins',sans-serif;
+}
+
+.hero{
+  height:90vh;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  color:white;
+}
+
+.feature-card{
+  border:none;
+  border-radius:15px;
+  transition:0.3s;
+}
+
+.feature-card:hover{
+  transform:translateY(-8px);
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+  <div class="container">
+
+ <!-- Logo -->
+  <img src="{{ url_for('static', filename='uploads/logo.jpeg') }}"
+       alt="Logo"
+       style="height:50px; ">
+
+    <!-- FIXED: Blueprint route -->
+    <a class="navbar-brand fw-bold text-primary" href="{{ url_for('user.dashboard') }}">
+      AI Career Counselor<span class="text-warning">  & Resume Builder</span>
+    </a>
+    
+    <button class="navbar-toggler" type="button" 
+            data-bs-toggle="collapse" 
+            data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('user.dashboard') }}">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('career.home') }}">
+            Assessment
+          </a>
+        </li>
+
+        <!-- <li class="nav-item">
+          <a class="nav-link" href="#">AI Chat</a>
+        </li> -->
+
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('user.resume') }}">
+            Resume
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#">Jobs</a>
+        </li>
+
+        {% if user %}
+        <!-- PROFILE DROPDOWN -->
+        <li class="nav-item dropdown ms-3">
+          <a class="nav-link dropdown-toggle d-flex align-items-center"
+             href="#"
+             id="profileDropdown"
+             role="button"
+             data-bs-toggle="dropdown"
+             aria-expanded="false">
+             
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                 width="35"
+                 height="35"
+                 class="rounded-circle"
+                 style="object-fit:cover;">
+          </a>
+
+          <ul class="dropdown-menu dropdown-menu-end shadow"
+              aria-labelledby="profileDropdown">
+
+            <li class="dropdown-header">
+              {{ user['username'] }}
+            </li>
+
+            <li>
+              <a class="dropdown-item"
+                 href="{{ url_for('user.profile') }}">
+                 My Profile
+              </a>
+            </li>
+
+            <li>
+              <a class="dropdown-item"
+                 href="{{ url_for('user.dashboard') }}">
+                 Dashboard
+              </a>
+            </li>
+
+            <li><hr class="dropdown-divider"></li>
+
+            <li>
+              <a class="dropdown-item text-danger"
+                 href="{{ url_for('auth.logout') }}">
+                 Logout
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        {% else %}
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('auth.login') }}">
+            Login
+          </a>
+        </li>
+        {% endif %}
+
+      </ul>
+    </div>
+  </div>
+</nav>
+<!-- Hero Section -->
+<section class="hero d-flex align-items-center">
+  <div class="container text-center mt-5">
+    <h1 class="display-4 fw-bold">
+      Your Smart AI Career Guide
+    </h1>
+    <p class="lead mt-3">
+      Discover careers, build resumes & grow professionally.
+    </p>
+
+    <!-- Career Predictor Button -->
+    <a href="{{ url_for('career.home') }}" 
+       class="btn btn-warning btn-lg mt-4 text-white shadow">
+      Start Career Assessment
+    </a>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="fw-bold text-primary mb-5">Platform Features</h2>
+
+    <div class="row">
+
+      <!-- Career Test -->
+      <div class="col-md-4 mb-4">
+        <div class="card feature-card p-4 shadow-sm">
+          <h5 class="text-primary">Career Assessment</h5>
+          <p>AI-based test to discover your strengths & interests.</p>
+          <a href="{{ url_for('career.home') }}" 
+             class="btn btn-warning text-white">
+             Start Test
+          </a>
+        </div>
+      </div>
+
+      <!-- Resume Builder -->
+      <div class="col-md-4 mb-4">
+        <div class="card feature-card p-4 shadow-sm">
+          <h5 class="text-primary">Resume Builder</h5>
+          <p>Create and improve your resume professionally.</p>
+          <a href="{{ url_for('user.resume') }}" 
+             class="btn btn-warning text-white">
+             Build Resume
+          </a>
+        </div>
+      </div>
+
+      <!-- Future Feature -->
+      <div class="col-md-4 mb-4">
+        <div class="card feature-card p-4 shadow-sm">
+          <h5 class="text-primary">Job Recommendations</h5>
+          <p>Coming soon: AI-powered job matching.</p>
+          <button class="btn btn-secondary" disabled>
+             Coming Soon
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-primary text-white text-center py-3">
+  © 2026 AI Career Counselor | 
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

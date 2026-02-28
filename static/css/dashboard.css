@@ -1,0 +1,21 @@
+.template-grid {
+  display: flex;
+  gap: 20px;
+}
+
+.template-card {
+  width: 200px;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.template-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0px 8px 20px rgba(0,0,0,0.2);
+}
+
+.template-card img {
+  width: 100%;
+}
