@@ -1,0 +1,284 @@
+<div class="container">
+
+
+  <a href="{{ url_for('user.download_pdf', resume_id=resume.id) }}" class="btn btn-danger">
+Download PDF
+</a>
+
+<a href="{{ url_for('user.download_word', resume_id=resume.id) }}" class="btn btn-primary">
+Download Word
+</a>
+  <!-- ================= HEADER ================= -->
+  <div class="header">
+    
+    <div class="full-name">
+      <span class="first-name">{{ resume.name.split(' ')[0] }}</span> 
+      <span class="last-name">
+        {{ resume.name.split(' ')[1] if resume.name.split(' ')|length > 1 else '' }}
+      </span>
+    </div>
+
+    <div class="contact-info">
+      <span class="email">Email: </span>
+      <span class="email-val">{{ resume.email }}</span>
+      <span class="separator"></span>
+      <span class="phone">Phone: </span>
+      <span class="phone-val">{{ resume.phone }}</span>
+    </div>
+
+    <div class="about">
+      <span class="position">{{ resume.title }}</span>
+      <span class="desc">
+        {{ resume.about }}
+      </span>
+    </div>
+
+  </div>
+
+
+  <!-- ================= DETAILS ================= -->
+  <div class="details">
+
+    <!-- ===== EXPERIENCE ===== -->
+    <div class="section">
+      <div class="section__title">Experience</div>
+      <div class="section__list">
+
+        <div class="section__list-item">
+          <div class="left">
+            <div class="name">{{ resume.job_title }}</div>
+            <div class="addr">{{ resume.location }}</div>
+            <div class="duration">{{ resume.job_duration }}</div>
+          </div>
+
+          <div class="right">
+            <div class="name">{{ resume.title }}</div>
+            <div class="desc">{{ resume.experience }}</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ===== EDUCATION ===== -->
+    <div class="section">
+      <div class="section__title">Education</div>
+      <div class="section__list">
+        <div class="section__list-item">
+          <div class="left">
+            <div class="name">{{ resume.education }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ===== PROJECTS ===== -->
+    {% if resume.projects %}
+    <div class="section">
+      <div class="section__title">Projects</div>
+      <div class="section__list">
+        <div class="section__list-item">
+          <div class="text">{{ resume.projects }}</div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+
+    <!-- ===== SKILLS ===== -->
+    {% if resume.skills %}
+    <div class="section">
+      <div class="section__title">Skills</div>
+      <div class="skills">
+
+        {% for skill in resume.skills.split(',') %}
+        <div class="skills__item">
+          <div class="left">
+            <div class="name">{{ skill.strip() }}</div>
+          </div>
+        </div>
+        {% endfor %}
+
+      </div>
+    </div>
+    {% endif %}
+
+
+    <!-- ===== INTERESTS ===== -->
+    {% if resume.interests %}
+    <div class="section">
+      <div class="section__title">Interests</div>
+      <div class="section__list">
+        <div class="section__list-item">
+          {{ resume.interests }}
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+
+
+<style>
+  
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f2f4f8;
+  font-family: 'Poppins', sans-serif;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 50px auto;
+  background: #ffffff;
+  padding: 50px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* ===== HEADER ===== */
+
+.header {
+  border-bottom: 2px solid #eaeaea;
+  padding-bottom: 25px;
+  margin-bottom: 40px;
+}
+
+.full-name {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.first-name {
+  color: #2d3436;
+}
+
+.last-name {
+  color: #27ae60;
+}
+
+.contact-info {
+  margin-top: 10px;
+  color: #636e72;
+  font-size: 14px;
+}
+
+.separator {
+  margin: 0 10px;
+}
+
+.about {
+  margin-top: 20px;
+}
+
+.position {
+  font-weight: 600;
+  color: #2d3436;
+  display: block;
+}
+
+.desc {
+  color: #636e72;
+  margin-top: 5px;
+}
+
+/* ===== SECTION ===== */
+
+.section {
+  margin-bottom: 40px;
+}
+
+.section__title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #27ae60;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.section__title::after {
+  content: "";
+  width: 40px;
+  height: 3px;
+  background: #27ae60;
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+}
+
+/* ===== EXPERIENCE ===== */
+
+.section__list-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 25px;
+}
+
+.left {
+  width: 40%;
+}
+
+.right {
+  width: 60%;
+}
+
+.name {
+  font-weight: 600;
+  font-size: 16px;
+  color: #2d3436;
+}
+
+.addr,
+.duration {
+  font-size: 13px;
+  color: #636e72;
+}
+
+.text {
+  color: #555;
+}
+
+/* ===== SKILLS ===== */
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skills__item {
+  background: #27ae60;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:768px){
+  .section__list-item{
+    flex-direction: column;
+  }
+
+  .left,
+  .right{
+    width: 100%;
+  }
+}
+</style>
+
+
+    
+
+  </div>
+</div>
