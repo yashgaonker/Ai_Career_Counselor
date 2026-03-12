@@ -1,122 +1,185 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-<title>Login Page</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Page</title>
 
-<!-- Google Font -->
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
 
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family: 'Poppins', sans-serif;
-}
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
 
-body{
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background: linear-gradient(135deg, #667eea, #764ba2);
-}
+      body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+      }
 
-.container{
-    width:350px;
-    background:#fff;
-    padding:40px;
-    border-radius:15px;
-    box-shadow:0 15px 35px rgba(0,0,0,0.2);
-    text-align:center;
-}
+      .container {
+        width: 350px;
+        background: #fff;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        text-align: center;
+      }
 
-.container h2{
-    margin-bottom:20px;
-    color:#333;
-}
+      .container h2 {
+        margin-bottom: 20px;
+        color: #333;
+      }
 
-.input-group{
-    margin-bottom:20px;
-    text-align:left;
-}
+      .input-group {
+        margin-bottom: 20px;
+        text-align: left;
+      }
 
-.input-group label{
-    font-size:14px;
-    color:#555;
-}
+      .input-group label {
+        font-size: 14px;
+        color: #555;
+      }
 
-.input-group input{
-    width:100%;
-    padding:10px;
-    margin-top:5px;
-    border-radius:8px;
-    border:1px solid #ccc;
-    outline:none;
-    transition:0.3s;
-}
+      .input-group input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        outline: none;
+        transition: 0.3s;
+      }
 
-.input-group input:focus{
-    border-color:#667eea;
-    box-shadow:0 0 5px rgba(102,126,234,0.5);
-}
+      .input-group input:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 5px rgba(102, 126, 234, 0.5);
+      }
 
-.btn{
-    width:100%;
-    padding:10px;
-    border:none;
-    border-radius:8px;
-    background:#667eea;
-    color:#fff;
-    font-size:16px;
-    cursor:pointer;
-    transition:0.3s;
-}
+      .btn {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+        background: #667eea;
+        color: #fff;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
 
-.btn:hover{
-    background:#5a67d8;
-}
+      .btn:hover {
+        background: #5a67d8;
+      }
 
-.extra{
-    margin-top:15px;
-    font-size:14px;
-}
+      .extra {
+        margin-top: 15px;
+        font-size: 14px;
+      }
 
-.extra a{
-    color:#667eea;
-    text-decoration:none;
-    font-weight:600;
-}
+      .extra a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 600;
+      }
 
-.extra a:hover{
-    text-decoration:underline;
-}
-</style>
+      .extra a:hover {
+        text-decoration: underline;
+      }
 
-</head>
-<body>
-<div class="container">
-    <h2>Login</h2>
-    
-<form method="POST" action="{{ url_for('auth.login')}}">
+      /* ================= RESPONSIVE ================= */
 
-    <label>Email</label><br>
-    <input type="email" name="email" required><br>
+      @media (max-width: 768px) {
+        body {
+          padding: 20px;
+        }
 
-    <label>Password</label><br>
-    <input type="password" name="password" required><br>
+        .container {
+          width: 100%;
+          max-width: 400px;
+          padding: 35px 30px;
+        }
+      }
 
-    <button type="submit">Login</button>
+      @media (max-width: 480px) {
+        .container {
+          width: 100%;
+          padding: 25px 20px;
+          border-radius: 12px;
+        }
 
-    <p>
-        Don't have an account?
-        <a href="{{ url_for('auth.register') }}">Register</a>
-    </p>
-</form>
+        .container h2 {
+          font-size: 22px;
+        }
 
-</div>
-</body>
+        .input-group input {
+          padding: 9px;
+          font-size: 14px;
+        }
+
+        .btn {
+          font-size: 15px;
+          padding: 9px;
+        }
+
+        .extra {
+          font-size: 13px;
+        }
+      }
+
+      @media (max-width: 360px) {
+        .container {
+          padding: 20px 15px;
+        }
+
+        .container h2 {
+          font-size: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Login</h2>
+
+      <form method="POST" action="{{ url_for('auth.login')}}">
+        <div class="input-group">
+          <label>Email</label><br />
+          <input
+            type="email"
+            name="email"
+            required
+            placeholder="Enter your email"
+          /><br />
+        </div>
+        <div class="input-group">
+          <label>Password</label><br />
+          <input
+            type="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+          /><br />
+        </div>
+
+        <button type="submit" class="btn">Login</button>
+        <div class="extra">
+          <p>
+            Don't have an account?
+            <a href="{{ url_for('auth.register') }}">Register</a>
+          </p>
+        </div>
+      </form>
+    </div>
+  </body>
 </html>
-
-    

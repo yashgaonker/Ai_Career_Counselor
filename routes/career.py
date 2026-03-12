@@ -9,35 +9,35 @@ model = pickle.load(open("model/career_model.pkl", "rb"))
 # RULE-BASED CAREER SUMMARIES
 career_summary = {
     "AI ML Specialist": {
-        "description": "An AI/ML Specialist builds intelligent systems that can learn from data and make predictions.",
+        "description": "An AI/ML Specialist develops intelligent systems that can learn from data and improve automatically. They design and train machine learning models to recognize patterns, make predictions, and automate complex tasks. These professionals often work with tools like Python, TensorFlow, and PyTorch to build AI-powered applications.",
         "why": "Your analytical thinking and technical skill combination aligns with AI-driven roles.",
         "skills": "Python, Machine Learning, Statistics, Data Analysis",
         "future": "ML Engineer, AI Researcher, Data Scientist"
     },
     
       "Data Scientist": {
-        "description": "A Data Scientist analyzes large datasets to extract insights and support decision-making.",
+        "description": "A Data Scientist analyzes large amounts of structured and unstructured data to find patterns, trends, and insights. They use statistical methods, machine learning, and programming languages like Python or R to build predictive models. Their work helps organizations make data-driven decisions and improve business strategies.",
         "why": "Your data handling, analytical, and problem-solving skills support this role.",
         "skills": "Python, Data Analysis, Statistics, Visualization",
         "future": "Senior Data Scientist, ML Engineer"
     },
 
     "Software Developer": {
-        "description": "A Software Developer designs, builds, and maintains software applications.",
+        "description": "A Software Developer designs, builds, and maintains software applications and systems. They use programming languages such as Python, Java, C++, or JavaScript to create efficient and scalable solutions. Their work involves writing code, testing applications, fixing bugs, and improving software performance. Software developers play a key role in developing websites, mobile apps, and enterprise systems.",
         "why": "Your programming and software development skills strongly match this career.",
         "skills": "Programming, Algorithms, Software Engineering",
         "future": "Senior Developer, Software Architect"
     },
 
     "Software tester": {
-        "description": "A Software Tester ensures software quality by identifying bugs and issues.",
+        "description": "A Software Tester is responsible for evaluating software applications to ensure they work correctly and meet quality standards. They identify bugs, errors, and performance issues by running different types of tests such as manual and automated testing. Software testers work closely with developers to improve product reliability and user experience. Their role helps ensure that software is stable, secure, and ready for release.",
         "why": "Your attention to detail and troubleshooting skills align with testing roles.",
         "skills": "Testing Tools, Bug Tracking, Analytical Skills",
         "future": "QA Lead, Automation Engineer"
     },
 
     "Application Support Engineer": {
-        "description": "An Application Support Engineer provides technical assistance to ensure applications run smoothly.",
+        "description": "An Application Support Engineer is responsible for maintaining and supporting software applications used within an organization. They troubleshoot technical issues, monitor system performance, and ensure applications run smoothly for users. They work closely with development and IT teams to resolve problems, perform updates, and improve system reliability. Their role helps ensure minimal downtime and efficient operation of business applications.",
         "why": "Your troubleshooting and communication skills suit support-oriented roles.",
         "skills": "Problem Solving, SQL, System Monitoring",
         "future": "DevOps Engineer, System Analyst"
